@@ -1,0 +1,114 @@
+/* Define the game's color palette and shared sizing values in one place. */
+:root {
+    --page-background: #f4f6fb;
+    --ink: #202536;
+    --red: #e45d78;
+    --yellow: #f6ad45;
+    --green: #55ad91;
+    --purple: #758ce8;
+}
+
+/* Use border-box sizing so padding and borders stay inside declared dimensions. */
+* {
+    box-sizing: border-box;
+}
+
+/* Center the game on the page and use a readable system font. */
+body {
+    min-height: 100vh;
+    margin: 0;
+    padding: 32px 16px;
+    display: grid;
+    place-items: center;
+    background: var(--page-background);
+    color: var(--ink);
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    text-align: center;
+}
+
+/* Constrain the game width while keeping it comfortable on small screens. */
+.game {
+    width: min(100%, 520px);
+}
+
+/* Give the page title compact spacing above the status line. */
+h1 {
+    margin: 0 0 8px;
+    font-size: clamp(2rem, 7vw, 3rem);
+}
+
+/* Reserve space for changing instructions to reduce layout movement. */
+h2 {
+    min-height: 1.6em;
+    margin: 0 0 16px;
+    font-size: clamp(1rem, 4vw, 1.25rem);
+}
+
+/* Style the explicit start control for mouse, keyboard, and touch users. */
+.start-button {
+    margin-bottom: 18px;
+    padding: 10px 20px;
+    border: 0;
+    border-radius: 999px;
+    background: var(--ink);
+    color: white;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+/* Show a clear focus ring when navigating controls without a mouse. */
+.start-button:focus-visible,
+.btn:focus-visible {
+    outline: 4px solid var(--ink);
+    outline-offset: 4px;
+}
+
+/* Lay out the four color pads as a centered two-column grid. */
+.btn-container {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(12px, 4vw, 20px);
+    width: min(100%, 420px);
+    margin: 0 auto;
+}
+
+/* Make each color pad square, tactile, and visibly interactive. */
+.btn {
+    aspect-ratio: 1;
+    width: 100%;
+    border: 6px solid var(--ink);
+    border-radius: 22%;
+    cursor: pointer;
+    transition: filter 120ms ease, transform 120ms ease, box-shadow 120ms ease;
+    box-shadow: 0 5px 0 rgb(32 37 54 / 16%);
+}
+
+/* Give each game pad its own distinctive color. */
+.red { background: var(--red); }
+.yellow { background: var(--yellow); }
+.green { background: var(--green); }
+.purple { background: var(--purple); }
+
+/* Brighten and press a pad briefly during either game or player input. */
+.flash {
+    filter: brightness(1.55);
+    transform: scale(0.96);
+    box-shadow: 0 0 24px rgb(255 255 255 / 85%);
+}
+
+/* Use a short color cue when the player makes a mistake. */
+.game-over {
+    background: #ffdfe4;
+}
+
+/* Reduce pad size and borders on narrow mobile screens. */
+@media (max-width: 360px) {
+    body { padding-inline: 12px; }
+    .btn { border-width: 4px; }
+}
+
+/* Respect operating-system preferences for reduced animation. */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition-duration: 0.01ms !important; }
+}
