@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Set the character encoding and make the layout scale on mobile screens. -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Give the game a descriptive browser-tab title. -->
+    <title>Simon Says Game</title>
+    <!-- Load the styles used by the game board. -->
+    <link rel="stylesheet" href="i.css">
+</head>
+<body>
+    <!-- Keep the game title and live instructions together for players. -->
+    <main class="game" aria-labelledby="game-title">
+        <h1 id="game-title">Simon Game</h1>
+        <!-- JavaScript updates this live status as the game progresses. -->
+        <h2 id="status" aria-live="polite">Press any key or tap Start to play</h2>
+        <!-- Provide a visible start/restart control for touch and keyboard users. -->
+        <button class="start-button" id="start-button" type="button">Start game</button>
+
+        <!-- Arrange the four playable color buttons in a two-by-two board. -->
+        <div class="btn-container" aria-label="Simon game buttons">
+            <button class="btn red" type="button" id="red" aria-label="Red"></button>
+            <button class="btn yellow" type="button" id="yellow" aria-label="Yellow"></button>
+            <button class="btn green" type="button" id="green" aria-label="Green"></button>
+            <button class="btn purple" type="button" id="purple" aria-label="Purple"></button>
+        </div>
+    </main>
+    <!-- Load game behavior after the board elements exist. -->
+    <script src="i.js"></script>
+</body>
+</html>
