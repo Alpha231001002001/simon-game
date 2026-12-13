@@ -2,6 +2,8 @@
 
 A small, browser-based take on the classic Simon memory game. Watch the colored pads light up, then repeat the pattern. Each successful round adds one more color to remember.
 
+**Play it online:** [Simon Game](https://alpha231001002001.github.io/simon-game/)
+
 ## How to play
 
 1. Open `index.html` in a modern web browser.
@@ -23,4 +25,4 @@ Open `index.html` directly in your browser. Alternatively, serve this folder wit
 
 ## Publish with GitHub Pages
 
-The site entry point is `index.html`, so it can be hosted as a static site from the repository root. In the repository's **Settings → Pages**, choose **Deploy from a branch**, then select the `main` branch and `/ (root)` folder. GitHub Pages will provide the published site URL when deployment finishes.
+The site entry point is `index.html`, so it can be hosted as a static site from the repository root. In the repository's **Settings → Pages**, choose **Deploy from a branch**, then select the `main` branch and `/ (root)` folder. The live game is available at [Simon Game](https://alpha231001002001.github.io/simon-game/).
